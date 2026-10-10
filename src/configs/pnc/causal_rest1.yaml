@@ -1,0 +1,42 @@
+schema_version: 1
+dataset_id: pnc_rest1_power264
+behavior_mode: reported_experiment
+rerun_status: not_rerun
+source: my code/experiment_rest1.py
+source_note: Historical dynamic settings; expects a prepared 70/15/15 window manifest.
+seed: 80
+device: cuda
+model:
+  in_dim: 1
+  hid_dim: 50
+  num_nodes: 264
+  num_regions: 13
+  do_prob: 0.2
+  concat_h: true
+  node_share: false
+  adj_message_mode: row_norm
+  adj_loss_mode: raw
+  adj_sigmoid_tau: 1.0
+data:
+  timeseries: rest/rest1_windows.npy
+  assignment: rest/power264_assignment.npy
+  provenance: Restricted PNC REST1; data are not distributed.
+training:
+  protocol: dynamic
+  window_length: 10
+  epochs: 1502
+  batch_size: 256
+  input_step: 9
+  pred_step: 1
+  lr: 0.002
+  weight_decay: 0.0
+  grad_clip: 5.0
+  lambda_sparse: 0.0005
+  lambda_entropy: 0.0
+  lambda_diversity: 0.0
+  sparsity_type: log_sum
+  selection_metric: val_proxy
+  validation_graph_stability_weight: 1.0
+  checkpoint_every: 100
+  adj_sigmoid_tau_end: null
+  adj_sigmoid_tau_warmup: 0

@@ -1,0 +1,26 @@
+schema_version: 1
+behavior_mode: reported_experiment
+experiment_role: main
+status: not_rerun
+seed: 100
+initialization:
+  mode: formal_spectral_discrete
+  scale: 4.0
+  noise: 0.01
+training:
+  epochs: 160
+  lr: 0.05
+  weight_decay: 0.00001
+  temperature_start: 1.0
+  temperature_end: 1.0
+  gradient_clip: 5.0
+loss_weights:
+  spectral: 0.50
+  balance: 0.20
+  orthogonality: 0.05
+  entropy: 0.01
+  block: 0.0
+  feature: 0.0
+selection:
+  metric: val_projection_mse
+  source: validation_only

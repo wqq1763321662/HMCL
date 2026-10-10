@@ -1,0 +1,35 @@
+schema_version: 2
+behavior_mode: reported_experiment
+stage: residual
+projection_mode: btr
+feedback: true
+seed: 80
+probability_eps: 0.0001
+projection_eps: 0.00001
+training:
+  total_epochs: 30
+  stop_after_epoch: null
+  checkpoint_every: 5
+  lr: 0.002
+  lr_end_factor: 1.0
+  weight_decay: 0.00001
+  grad_clip: 5.0
+loss_weights:
+  graph_raw: 1.0
+  graph_standardized: 0.05
+  residual_distill: 0.25
+  residual_l2: 0.0001
+  macro_leak: 1.0
+  prediction: 1.0
+  hierarchy_prediction: 0.10
+  coarse: 0.25
+  temporal_f: 0.02
+selection: {source: validation_only, metric: loss}
+data_protocol: group_mean_mechanism_pretraining
+
+
+model:
+  input_dim: 1
+  node_hidden_dim: 50
+  hierarchy_hidden_dim: 50
+  residual_rank: 16

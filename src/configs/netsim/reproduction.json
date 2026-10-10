@@ -1,0 +1,19 @@
+{
+  "k": 10,
+  "full_epochs": 25,
+  "assignment_epochs": 160,
+  "affinity_quantile": 0.8,
+  "rhip_epochs": 400,
+  "rhip_rank": 16,
+  "downstream": {
+    "epochs": 152,
+    "hidden": 16,
+    "lr": 0.001,
+    "loss_mode": "raw",
+    "schedule": false,
+    "steps": 1,
+    "sparse": 0.005,
+    "entropy": 0.001,
+    "residual": false
+  }
+}

@@ -1,0 +1,22 @@
+# Power labels are initialization/prior information, not evaluation ground truth.
+# The es40 variant uses the prespecified epoch-40 assignment.
+regions: 13
+seed: 0
+selected_epoch: 40
+training:
+  epochs: 40
+  lr: 0.05
+  weight_decay: 0.00001
+  batch_t: 128
+  init: spectral
+  init_logit_scale: 2.0
+  init_logit_noise: 0.01
+  lambda_prior: 0.1
+  prior_epochs: 40
+  lambda_block: 1.0
+  lambda_spectral: 0.5
+  lambda_feature: 0.02
+  lambda_balance: 0.05
+  lambda_entropy: 0.01
+  lambda_orth: 0.05
+  temperature: 1.0

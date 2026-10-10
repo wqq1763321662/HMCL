@@ -1,0 +1,11 @@
+# Versions used for local verification on 2026-10-09.
+# Python 3.11.10; Windows 10 x64; PyTorch CUDA build 12.1.
+# The release regression and NetSim smoke checks ran on CPU.
+# Direct dependencies only; this is not a complete environment lock file.
+numpy==2.0.1
+scikit-learn==1.5.2
+torch==2.4.0
+PyYAML==6.0.2
+scipy==1.14.1
+pandas==3.0.5
+matplotlib==3.9.2

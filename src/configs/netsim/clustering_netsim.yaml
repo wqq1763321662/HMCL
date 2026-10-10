@@ -1,0 +1,61 @@
+schema_version: 1
+dataset_family: netsim
+status: not_rerun
+provenance:
+  source: experiment/NetSims/hierarchy1/cluster_v1
+  role: paper_method_configuration
+  note: This release configuration has not been rerun and is not a result record.
+input_contract:
+  graph_direction: source_to_target
+  raw_graph_normalization: sigmoid_probability
+  message_graph_normalization: row_sum
+  time_semantics:
+    raw_graph: pre_hierarchy_update
+    message_graph: pre_hierarchy_update
+    node_states: post_node_update
+    pairing_rule: "graph[t] is built from hierarchy_state_before[t]; hierarchy_states[t] is the state after that graph step"
+  accepted_behavior_modes:
+    - reported_experiment
+    - paper_equation
+  checkpoint_kind: best_validation
+  selection_source_prefix: "validation_only:"
+methods:
+  - kmeans
+  - agglomerative
+  - spectral
+  - dmon
+k_values:
+  - 10
+seeds:
+  - 100
+  - 200
+  - 300
+  - 400
+  - 500
+features:
+  eps: 1.0e-8
+  input_schema:
+    raw_graph: S,T,N,N
+    message_graph: S,T,N,N
+    node_states: S,T,N,D
+  similarity_weights:
+    graph: 0.45
+    hidden: 0.25
+    edge: 0.30
+method_config:
+  common:
+    device: cpu
+  methods:
+    dmon:
+      epochs: 300
+      hidden_dim: 128
+      lr: 0.02
+      weight_decay: 0.0001
+selection:
+  basis: fidelity_stability_size_only
+  supervised_metrics: posthoc_only
+  weights:
+    fidelity: 0.5
+    stability: 0.3
+    size_regularity: 0.2
+  tie_break: score,val_fidelity,negative_stability,negative_size_regularity,k,seed
